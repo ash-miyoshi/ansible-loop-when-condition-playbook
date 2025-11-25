@@ -1,0 +1,24 @@
+---
+- name: Create new ec2 instances
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: create ec2 instance and run it
+      amazon.aws.ec2_instance:
+        name: "{{item.instance_name}}"
+        key_name: "test-ubuntu-key"
+        # vpc_subnet_id: subnet-013744e41e8088axx
+        instance_type: t2.micro
+        security_group: launch-wizard-1
+        region: us-east-1
+        aws_access_key: "{{aws_access_key}}"  # From vault as defined
+        aws_secret_key: "{{aws_secret_key}}"  # From vault as defined
+        network:
+          assign_public_ip: true
+        image_id: "{{item.image_id}}"
+        tags:
+          environment: "{{item.instance_name}}"
+      loop:
+        - { instance_name: "manage-node-1", image_id: "ami-0ecb62995f68bb549" } #ubuntu ami_id
+        - { instance_name: "manage-node-2", image_id: "ami-0ecb62995f68bb549" } #ubuntu ami_id
+        - { instance_name: "manage-node-3", image_id: "ami-0fa3fe0fa7920f68e" } #amazon linux ami_id

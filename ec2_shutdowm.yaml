@@ -1,0 +1,10 @@
+---
+- name: shutting down ubuntu ec2 instances
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: shutdown instances (Debian family)
+      ansible.builtin.command: /sbin/shutdown -h now
+      when: (ansible_os_family is defined and ansible_os_family == 'Debian') or (ansible_distribution is defined and ansible_distribution == 'Ubuntu')
